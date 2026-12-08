@@ -15,8 +15,8 @@
 # updater for /Applications/Partner.app. `brew upgrade --greedy` reinstalls the
 # current .pkg, which is harmless.
 cask "partner" do
-  version "0.6.16"
-  sha256 "562abeedfc74ff62ce233b62747be8f19832dd5dbc742a9a89de7f429dcba2e3"
+  version "0.6.17"
+  sha256 "508b270ad7a1a9e364537324ba8c1d8638324aa2cf40aa1c161819755598f9af"
 
   url "https://partner.gurupras.me/download/#{version}/Partner-#{version}-darwin-arm64.pkg"
   name "Partner"
