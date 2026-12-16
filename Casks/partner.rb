@@ -15,8 +15,8 @@
 # updater for /Applications/Partner.app. `brew upgrade --greedy` reinstalls the
 # current .pkg, which is harmless.
 cask "partner" do
-  version "0.6.18"
-  sha256 "81183ca49e74c8a0e6f6862374efa9ba94d03729f0d0c3ce6d8a4408e9f6458a"
+  version "0.6.19"
+  sha256 "14a05b5e41e2ef9e1e95c211aa4552ed381349ee131eb2c6f05821237bb6a2bd"
 
   url "https://partner.gurupras.me/download/#{version}/Partner-#{version}-darwin-arm64.pkg"
   name "Partner"
@@ -32,10 +32,10 @@ cask "partner" do
 
   # The .pkg updates itself.
   auto_updates true
-  # The release ships for Apple Silicon only, and its codec libraries are built
-  # on Sequoia, so refuse anything else up front.
+  # The release ships for Apple Silicon only and targets macOS 13, so refuse
+  # anything else up front.
   depends_on arch: :arm64
-  depends_on macos: :sequoia
+  depends_on macos: :ventura
 
   pkg "Partner-#{version}-darwin-arm64.pkg"
 

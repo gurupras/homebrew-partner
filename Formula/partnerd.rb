@@ -21,25 +21,24 @@
 class Partnerd < Formula
   desc "Remote-desktop host daemon (command-line/server distribution)"
   homepage "https://partner.gurupras.me"
-  url "https://partner.gurupras.me/download/0.6.18/partner-0.6.18-darwin-arm64.tar.gz"
-  version "0.6.18"
-  sha256 "98b4bb13833d5eede280d6084b248f10c19e743975d4a7b5ae5402eeea01a695"
+  url "https://partner.gurupras.me/download/0.6.19/partner-0.6.19-darwin-arm64.tar.gz"
+  version "0.6.19"
+  sha256 "c4c104c18815e02ce780d8acc302ee9147d76cce8e278e3ac33dca283dabea7e"
   license :cannot_represent
 
   # The published archive is built for Apple Silicon only. Declaring it keeps
   # `brew install` on an Intel Mac from downloading an arm64 binary and failing
   # at exec time with something unhelpful.
   depends_on arch: :arm64
-  # The codec libraries are linked statically from Sequoia-built archives, so
-  # the binary requires macOS 15 or newer. Declaring it makes brew refuse an
+  # The binary is built for macOS 13 or newer. Declaring it makes brew refuse an
   # older Mac up front instead of installing a binary that will not launch.
-  depends_on macos: :sequoia
+  depends_on macos: :ventura
 
   def install
     bin.install "bin/partnerd"
     # Notices for the codec libraries statically linked into partnerd.
     prefix.install "licenses" if File.directory?("licenses")
-    (prefix/"VERSION").write("0.6.18\n") if File.exist?("VERSION")
+    (prefix/"VERSION").write("0.6.19\n") if File.exist?("VERSION")
   end
 
   # `brew services start partnerd` runs the daemon under the invoking user.
@@ -91,6 +90,6 @@ class Partnerd < Formula
     # dispatches subcommands and anything unrecognised falls through to
     # usage() + exit 2, so this assertion failed on every genuine release
     # archive. It only ever "passed" against the harness's shell stub.
-    assert_match "0.6.18", shell_output("#{bin}/partnerd version 2>&1")
+    assert_match "0.6.19", shell_output("#{bin}/partnerd version 2>&1")
   end
 end
