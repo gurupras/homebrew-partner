@@ -21,9 +21,9 @@
 class Partnerd < Formula
   desc "Remote-desktop host daemon (command-line/server distribution)"
   homepage "https://partner.gurupras.me"
-  url "https://partner.gurupras.me/download/0.6.19/partner-0.6.19-darwin-arm64.tar.gz"
-  version "0.6.19"
-  sha256 "c4c104c18815e02ce780d8acc302ee9147d76cce8e278e3ac33dca283dabea7e"
+  url "https://partner.gurupras.me/download/0.6.20/partner-0.6.20-darwin-arm64.tar.gz"
+  version "0.6.20"
+  sha256 "17ee63522a5964199dce74fb50d53cfac14a6fda4c2b8f34af99b9ae2481a335"
   license :cannot_represent
 
   # The published archive is built for Apple Silicon only. Declaring it keeps
@@ -38,7 +38,7 @@ class Partnerd < Formula
     bin.install "bin/partnerd"
     # Notices for the codec libraries statically linked into partnerd.
     prefix.install "licenses" if File.directory?("licenses")
-    (prefix/"VERSION").write("0.6.19\n") if File.exist?("VERSION")
+    (prefix/"VERSION").write("0.6.20\n") if File.exist?("VERSION")
   end
 
   # `brew services start partnerd` runs the daemon under the invoking user.
@@ -90,6 +90,6 @@ class Partnerd < Formula
     # dispatches subcommands and anything unrecognised falls through to
     # usage() + exit 2, so this assertion failed on every genuine release
     # archive. It only ever "passed" against the harness's shell stub.
-    assert_match "0.6.19", shell_output("#{bin}/partnerd version 2>&1")
+    assert_match "0.6.20", shell_output("#{bin}/partnerd version 2>&1")
   end
 end
